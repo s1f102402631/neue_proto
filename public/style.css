@@ -1,0 +1,82 @@
+:root{color-scheme:dark;font-family:"Yu Gothic UI","Meiryo",sans-serif;color:#fff4d8;background:#111a17}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#2d3c30,transparent 69%)}
+main{width:min(1460px,calc(100% - 48px));margin:auto;padding-bottom:24px}
+.top,.toolbar,footer,.controls,nav{display:flex;align-items:center;gap:12px}
+.top,.toolbar,footer{justify-content:space-between}
+.top{min-height:67px}
+.brand{color:#f5e9cc;text-decoration:none;font-family:Georgia,"Yu Mincho",serif;letter-spacing:.12em;font-weight:bold}
+button,select{font:inherit;color:inherit;background:#26342d;border:1px solid #677363;border-radius:6px;padding:8px 14px}
+button{cursor:pointer}
+button:hover,button[aria-pressed="true"]{background:#e9d39b;color:#24291f}
+button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}
+.panel{border:1px solid #6c7255;border-radius:16px;overflow:hidden;background:#1c2822;box-shadow:0 14px 45px #0008}
+.toolbar,footer{padding:12px 20px}
+h1{margin:0;font:700 clamp(22px,2.4vw,36px) Georgia,"Yu Mincho",serif;letter-spacing:.06em}
+p{margin:4px 0;color:#e5dac0;font-size:14px}
+.stage{aspect-ratio:1672/941;position:relative;overflow:hidden;background-position:center;background-size:100% 100%;isolation:isolate}
+.stage.garden{background-image:url(assets/garden.webp)}
+.pieces{position:absolute;inset:0}
+.cell{position:absolute;transform:translate(-50%,-50%);padding:0;display:grid;place-items:center;background:transparent;border:1px solid transparent;color:white}
+.cell{border-radius:6px;line-height:1}
+.cell:not([aria-disabled="true"]):hover,.cell:focus-visible{background:#a1ffd23b;box-shadow:inset 0 0 0 2px #b9ffcf,0 0 18px #58fb9b}
+.cell.blocked{color:#ffe2a1;background:#12160b55;font-size:clamp(13px,2vw,29px)}
+.cell.rock{font-size:clamp(13px,3vw,42px);text-shadow:0 3px 5px #18100d}
+.cell[aria-disabled="true"]{cursor:default}
+.sprout{width:57%;height:77%;object-fit:contain;filter:drop-shadow(2px 5px 4px #18100d);pointer-events:none}
+.sprout.purple{filter:hue-rotate(178deg) drop-shadow(2px 5px 4px #18100d)}
+#status{font-weight:800;color:#fff0b8}
+@media(max-width:750px){main{width:calc(100% - 16px)}.brand{display:none}.toolbar,footer{align-items:start;flex-wrap:wrap;padding:9px 12px}}
+@media(max-width:490px){nav{flex-wrap:wrap;padding-block:8px;gap:6px}nav button:not(.icon){padding:6px 8px}}
+.resized-bed .pieces::before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#e8c28b,#b68657);clip-path:polygon(25% 12.3%,75.8% 12.3%,83% 92.3%,17.9% 92.3%);pointer-events:none}
+.resized-bed .cell{clip-path:var(--plot);border:0;border-radius:0;isolation:isolate}
+.resized-bed .cell::before{content:"";position:absolute;inset:2% 0;z-index:-1;clip-path:var(--soil);background:linear-gradient(#7b4a26a0,#42261280),url(assets/garden.webp) 42.3% 37.9% / 1700% 1700%;box-shadow:inset 0 2px 5px #3d241c90}
+.resized-bed .cell:hover,.resized-bed .cell:focus-visible,.resized-bed .cell.blocked{background:transparent;box-shadow:none}
+.resized-bed .cell.blocked::before{filter:brightness(.7)}
+.resized-bed .cell:not([aria-disabled="true"]):hover::before,.resized-bed .cell:focus-visible::before{box-shadow:inset 0 0 0 3px #b9ffcf;filter:brightness(1.2)}
+.result[hidden]{display:none}
+.result{position:absolute;inset:0;display:grid;place-items:center;background:#1220199e;animation:result-reveal .38s .28s both}
+.result-card{text-align:center;padding:clamp(13px,3vw,42px);min-width:min(380px,85%);border:1px solid #d8b76d;border-radius:14px;background:radial-gradient(ellipse at 50% 0%,#4a4730,#1d2a23 83%);box-shadow:0 10px 35px #0009,0 0 35px #ffc96b45}
+.result h2{margin:0;color:#fff1c0;font:700 clamp(24px,4vw,55px) Georgia,"Yu Mincho",serif;text-shadow:0 2px 14px #ffbf5c6b}
+.result p{margin:9px 0 18px}
+#replay{background:#f4d58b;color:#23281e}
+#replay:hover{background:#ffebbb}
+nav .icon{width:38px;height:36px;padding:0;font-size:20px;line-height:1}
+@keyframes result-reveal{from{opacity:0}to{opacity:1}}
+@media (min-width:760px) and (min-height:420px){
+  main{padding-bottom:6px}
+  .top{min-height:52px}
+  .toolbar,footer{padding-block:7px}
+  h1{font-size:clamp(21px,2.35vw,32px)}
+  .stage{width:min(100%,calc((100vh - 194px) * 1.777));
+    width:min(100%,calc((100dvh - 194px) * 1.777));margin-inline:auto}
+  .panel{background:radial-gradient(ellipse at 50% 45%,#3c4936,#1c2822 74%)}
+}
+@media(prefers-reduced-motion:reduce){.result{animation:none}}
+
+@supports (width:1cqh){
+  @media (min-width:760px) and (min-height:420px){
+    main{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+    .panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+    .viewport{container-type:size;display:grid;place-items:center}
+    .stage{width:min(100cqw,calc(100cqh * 1672 / 941));margin:0}
+  }
+}
+button:disabled{opacity:.48;cursor:default}
+button:disabled:hover{background:#26342d;color:inherit}
+
+.cutin{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1}
+.cutin span{width:100%;text-align:center;padding:.13em 0;color:#fff7e5;border-block:1px solid #f0da9b;font:800 clamp(24px,5vw,62px) Georgia,"Yu Mincho",serif;text-shadow:0 3px 8px #111;animation:turn-swipe .58s ease-out both}
+.cutin .first-turn{background:linear-gradient(90deg,transparent,#235046ef 36%,#235046ef 64%,transparent)}
+.cutin .second-turn{background:linear-gradient(90deg,transparent,#574276ef 36%,#574276ef 64%,transparent)}
+.result{z-index:2}
+@keyframes turn-swipe{
+  0%{opacity:0;transform:translateX(-14%)}
+  17%,76%{opacity:1;transform:translateX(0)}
+  100%{opacity:0;transform:translateX(14%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cutin span{animation:turn-appear .58s linear both}
+  @keyframes turn-appear{0%,100%{opacity:0}1%,99%{opacity:1}}
+}
+.footer-meta{display:flex;align-items:center;justify-content:flex-end;gap:10px 16px;flex-wrap:wrap}

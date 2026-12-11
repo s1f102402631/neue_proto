@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151d19">
+<title>ふたりの盤上庭園</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="sound.js"></script>
+<script defer src="garden-solver.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header class="top">
+<a class="brand" href="#">ふたりの盤上庭園</a>
+<nav aria-label="ゲームと対戦"><button id="garden" type="button">鏡の温室</button><button id="cpu" type="button">CPU対戦</button><button id="audio" class="icon" type="button" aria-pressed="false" aria-label="音声" title="音声">🔇</button></nav>
+</header>
+<section class="panel" aria-labelledby="title">
+<div class="toolbar"><div><h1 id="title">鏡の温室</h1><p id="rules">交互に苗を植える。苗の上下左右には植えられず、植えられなくなった側の負け。</p></div><div class="controls"><label id="size-option">盤面 <select id="size"><option value="4">4 × 4</option><option value="6">6 × 6</option></select></label><button id="reset">最初から</button></div></div>
+<div class="viewport"><div class="stage garden resized-bed"><div id="pieces" class="pieces"></div><div id="cutin" class="cutin" aria-hidden="true"></div><div id="result" class="result" hidden><div class="result-card"><h2 id="winner"></h2><p id="result-detail"></p><button id="replay" type="button">もう一局</button></div></div></div></div>
+<footer><p id="status" role="status"></p><div class="footer-meta"><p id="analysis"></p></div></footer>
+</section>
+</main>
+</body>
+</html>
